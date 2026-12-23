@@ -140,9 +140,11 @@
 
 //create a function which takes two point objects and computes the distance between those two points
 //Hint :make it a friend function
+
 //#include<iostream>
 //#include<cmath>
 //using namespace std;
+//
 //class point{
 //    int x ,y ;
 //    friend void distance(point o1 ,point o2 );
@@ -382,51 +384,51 @@
 // ********* Tut # 34 *********
 //Copy Constructor (important concept)
 
-//#include<iostream>
-//using namespace std;
-//
-//class Number {
-//    int a;
-//public:
-//    // Default constructor
-//    Number() {
-//        a = 0;
-//    }
-//
-//    // Parameterized constructor
-//    Number(int num) {
-//        a = num;
-//    }
-//
-//    // When no copy constructor is found, compiler supplies its own copy constructor
-//    Number(Number &obj) {
-//        cout << "Copy constructor called!!!" << endl;
-//        a = obj.a;
-//    }
-//
-//    void display() {
-//        cout << "The number for this object is " << a << endl;
-//    }
-//};
-//
-//int main() {
-//    Number x, y, z(45), z2;
-//    x.display();
-//    y.display();
-//    z.display();
-//
-//    // z1 should exactly resemble z or x or y
-//    Number z1(z); // Copy constructor invoked
-//    z1.display();
-//
-//    z2 = z; // Copy constructor not called (z2 was already created, this is simple assignment)
-//    z2.display();
-//
-//    Number z3 = z; // Copy constructor invoked (object is being created in this same line)
-//    z3.display();
-//
-//    return 0;
-//}
+#include<iostream>
+using namespace std;
+
+class Number {
+    int a;
+public:
+    // Default constructor
+    Number() {
+        a = 0;
+    }
+
+    // Parameterized constructor
+    Number(int num) {
+        a = num;
+    }
+
+    // When no copy constructor is found, compiler supplies its own copy constructor
+    Number(Number &obj) {
+        cout << "Copy constructor called!!!" << endl;
+        a = obj.a;
+    }
+
+    void display() {
+        cout << "The number for this object is " << a << endl;
+    }
+};
+
+int main() {
+    Number x, y, z(45), z2;
+    x.display();
+    y.display();
+    z.display();
+
+    // z1 should exactly resemble z or x or y
+    Number z1(z); // Copy constructor invoked
+    z1.display();
+
+    z2 = z; // Copy constructor not called (z2 was already created, this is simple assignment)
+    z2.display();
+
+    Number z3 = z; // Copy constructor invoked (object is being created in this same line)
+    z3.display();
+
+    return 0;
+}
 
 
 
@@ -443,41 +445,41 @@
 // ********* Tut # 35 *********
 // Destructor in C++
 
-#include<iostream>
-using namespace std;
-
-// Destructor never takes an argument nor does it return any value
-int count = 0;
-
-class num {
-public:
-    // Constructor
-    num() {
-        count++;
-        cout << "This is the time when constructor is called for object number " << count << endl;
-    }
-
-    // Destructor (uses tilde ~ followed by class name)
-    ~num() {
-        cout << "This is the time when my destructor is called for object number " << count << endl;
-        count--;
-    }
-};
-
-int main() {
-    cout << "We are inside our main function" << endl;
-    cout << "Creating first object n1" << endl;
-    num n1;
-    {
-        cout << "Entering this block" << endl;
-        cout << "Creating two more objects" << endl;
-        num n2, n3;
-        cout << "Exiting this block" << endl;
-    } // n2 and n3 are destroyed here when exiting the block scope
-
-    cout << "Back to main" << endl;
-    return 0;
-} // n1 is destroyed here when exiting main()
+//#include<iostream>
+//using namespace std;
+//
+//// Destructor never takes an argument nor does it return any value
+//int count = 0;
+//
+//class num {
+//public:
+//    // Constructor
+//    num() {
+//        count++;
+//        cout << "This is the time when constructor is called for object number " << count << endl;
+//    }
+//
+//    // Destructor (uses tilde ~ followed by class name)
+//    ~num() {
+//        cout << "This is the time when my destructor is called for object number " << count << endl;
+//        count--;
+//    }
+//};
+//
+//int main() {
+//    cout << "We are inside our main function" << endl;
+//    cout << "Creating first object n1" << endl;
+//    num n1;
+//    {
+//        cout << "Entering this block" << endl;
+//        cout << "Creating two more objects" << endl;
+//        num n2, n3;
+//        cout << "Exiting this block" << endl;
+//    } // n2 and n3 are destroyed here when exiting the block scope
+//
+//    cout << "Back to main" << endl;
+//    return 0;
+//} // n1 is destroyed here when exiting main()
 
 
 

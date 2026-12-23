@@ -202,43 +202,43 @@
 // ********* Tut # 25 *********
 //Array of Objects & Passing Objects as Function Arguments in C++
 
-//#include <iostream>
-//using namespace std;
-//
-//class complex {
-//    int a;
-//    int b;
-//
-//public:
-//    void setData(int v1, int v2) {
-//        a = v1;
-//        b = v2;
-//    }
-//
-//    void setDataBySum(complex o1, complex o2) {
-//        a = o1.a + o2.a;
-//        b = o1.b + o2.b;
-//    }
-//
-//    void printNumber() {
-//        cout << "Your complex number is " << a << " + " << b << "i" << endl;
-//    }
-//};
-//
-//int main() {
-//    complex c1, c2, c3;
-//    
-//    c1.setData(1, 2);
-//    c1.printNumber();
-//
-//    c2.setData(3, 4);
-//    c2.printNumber();
-//
-//    c3.setDataBySum(c1, c2);
-//    c3.printNumber();
-//
-//    return 0;
-//}
+#include <iostream>
+using namespace std;
+
+class complex {
+    int a;
+    int b;
+
+public:
+    void setData(int v1, int v2) {
+        a = v1;
+        b = v2;
+    }
+
+    void setDataBySum(complex o1, complex o2) {
+        a = o1.a + o2.a;
+        b = o1.b + o2.b;
+    }
+
+    void printNumber() {
+        cout << "Your complex number is " << a << " + " << b << "i" << endl;
+    }
+};
+
+int main() {
+    complex c1, c2, c3;
+    
+    c1.setData(1, 2);
+    c1.printNumber();
+
+    c2.setData(3, 4);
+    c2.printNumber();
+
+    c3.setDataBySum(c1, c2);
+    c3.printNumber();
+
+    return 0;
+}
 
 
 
@@ -263,7 +263,7 @@
 //        b = n2;
 //    }
 //
-//    // Below line means that non-member - sumComplex function is allowed to do anything with my private parts (data members)
+//    // Below line means that non-member - sumComplex function is allowed to do anything with my private  (data members)
 //    friend Complex sumComplex(Complex o1, Complex o2);
 //
 //    void printNumber() {
@@ -313,71 +313,69 @@
 
 
 
-// ********* Tut # 27 *********
-//Friend Classes & Member Friend Functions in C++
-
-#include <iostream>
-using namespace std;
-
-// Forward declaration to let the compiler know that Complex class exists later
-class Complex;
-
-class Calculator {
-public:
-    int add(int a, int b) {
-        return (a + b);
-    }
-
-    // Declaring individual member functions of Calculator as friends
-    int sumRealComplex(Complex, Complex);
-    int sumCompComplex(Complex, Complex);
-};
-
-class Complex {
-    int a, b;
-
-    // Individually declaring functions as friends
-    // friend int Calculator :: sumRealComplex(Complex, Complex);
-    // friend int Calculator :: sumCompComplex(Complex, Complex);
-
-    // Aliter: Declaring the entire Calculator class as friend
-    friend class Calculator;
-
-public:
-    void setNumber(int n1, int n2) {
-        a = n1;
-        b = n2;
-    }
-
-    void printNumber() {
-        cout << "Your number is " << a << " + " << b << "i" << endl;
-    }
-};
-
-int Calculator :: sumRealComplex(Complex o1, Complex o2) {
-    return (o1.a + o2.a);
-}
-
-int Calculator :: sumCompComplex(Complex o1, Complex o2) {
-    return (o1.b + o2.b);
-}
-
-int main() {
-    Complex o1, o2;
-    o1.setNumber(1, 4);
-    o2.setNumber(5, 7);
-
-    Calculator calc;
-    int res = calc.sumRealComplex(o1, o2);
-    cout << "The sum of real part of complex numbers is " << res << endl;
-
-    int resc = calc.sumCompComplex(o1, o2);
-    cout << "The sum of complex part of complex numbers is " << resc << endl;
-
-    return 0;
-}
-
-
+//// ********* Tut # 27 *********
+////Friend Classes & Member Friend Functions in C++
+//
+//#include <iostream>
+//using namespace std;
+//
+//// Forward declaration to let the compiler know that Complex class exists later
+//class Complex;
+//
+//class Calculator {
+//public:
+//    int add(int a, int b) {
+//        return (a + b);
+//    }
+//
+//    // Declaring individual member functions of Calculator as friends
+//    int sumRealComplex(Complex, Complex);
+//    int sumCompComplex(Complex, Complex);
+//};
+//
+//class Complex {
+//    int a, b;
+//
+//    // Individually declaring functions as friends
+//    // friend int Calculator :: sumRealComplex(Complex, Complex);
+//    // friend int Calculator :: sumCompComplex(Complex, Complex);
+//
+//    // Aliter: Declaring the entire Calculator class as friend
+//    friend class Calculator;
+//
+//public:
+//    void setNumber(int n1, int n2) {
+//        a = n1;
+//        b = n2;
+//    }
+//
+//    void printNumber() {
+//        cout << "Your number is " << a << " + " << b << "i" << endl;
+//    }
+//};
+//
+//int Calculator :: sumRealComplex(Complex o1, Complex o2) {
+//    return (o1.a + o2.a);
+//}
+//
+//int Calculator :: sumCompComplex(Complex o1, Complex o2) {
+//    return (o1.b + o2.b);
+//}
+//
+//int main() {
+//    Complex o1, o2;
+//    o1.setNumber(1, 4);
+//    o2.setNumber(5, 7);
+//
+//    Calculator calc;
+//    int res = calc.sumRealComplex(o1, o2);
+//    cout << "The sum of real part of complex numbers is " << res << endl;
+//
+//    int resc = calc.sumCompComplex(o1, o2);
+//    cout << "The sum of complex part of complex numbers is " << resc << endl;
+//
+//    return 0;
+//}
 
 
 
@@ -395,3 +393,12 @@ int main() {
 
 
 
+
+//Tut	Topic	What the code demonstrates	CS304 handout
+//21	Classes and access specifiers	private vs public members. A member function is declared inside the class and defined outside with Employee::setData. Accessing a private member from main is an error.	Lecture 7
+//22	Class exercise	A binary class that reads a string and validates every character with a loop. This is encapsulation in practice: read() and chk_bin() are the public interface.	Lectures 7-8
+//23	Objects in memory, arrays inside classes	The class holds arrays (itemId[100]) and a counter. Each object has its own data members, while functions are shared.	Lectures 7-8
+//24	Static data members and static methods	One static int count is shared by all objects. It must be defined outside the class (int Employee::count;). A static function can use only static members and is called as Employee::getCount().	Lectures 11-12
+//25	Passing objects to functions	setDataBySum(complex o1, complex o2) receives objects by value, so copies are made.	Lectures 8-9 (copy constructor)
+//26	Friend functions	A non-member function can use private data after a friend declaration. It is called like a normal function, with no dot. The declaration can sit in public or private, and friend appears only in the declaration.	Lecture 15
+//27	Friend classes and member friend functions	A forward declaration (class Complex;), a whole class made a friend (friend class Calculator;), and the alternative of making individual member functions friends.	Lecture 15
